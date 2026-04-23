@@ -1,5 +1,5 @@
 <template>
-  <div class="hidden min-h-screen pt-20 pb-24 px-4 md:px-8">
+  <div class="min-h-screen pt-20 pb-24 px-4 md:px-8">
     <!-- Progress Bar -->
     <div class="fixed top-14 left-0 right-0 h-1 bg-[rgba(201,168,76,0.1)] z-30">
       <div 

@@ -1,5 +1,5 @@
 <template>
-  <div class="hidden min-h-screen flex flex-col items-center justify-center px-4 py-12 pt-20">
+  <div class="min-h-screen flex flex-col items-center justify-center px-4 py-12 pt-20">
     <!-- Total Gold Display -->
     <div class="text-center mb-8">
       <div class="mb-4 text-[var(--color-text-muted)]">你的富贵指数</div>
