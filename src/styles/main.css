@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-deep: #0D0D12;
+  --color-bg-card: #1A1A24;
+  --color-bg-card-hover: #242432;
+  --color-gold-primary: #C9A84C;
+  --color-gold-light: #E8D5A3;
+  --color-text-primary: #F5F0E8;
+  --color-text-muted: #8A8A9A;
+  --color-accent-yes: #4ADE80;
+  --color-accent-no: #F87171;
+  --color-border-subtle: rgba(201, 168, 76, 0.15);
+  
+  --font-family-cinzel: 'Cinzel', serif;
+  --font-family-playfair: 'Playfair Display', serif;
+  --font-family-nunito: 'Nunito Sans', sans-serif;
+}
+
+@layer base {
+  :root {
+    --gold-glow: rgba(201, 168, 76, 0.25);
+  }
+  
+  body {
+    font-family: var(--font-family-nunito);
+    background: var(--color-bg-deep);
+    color: var(--color-text-primary);
+  }
+  
+  .font-cinzel {
+    font-family: var(--font-family-cinzel);
+  }
+  
+  .font-playfair {
+    font-family: var(--font-family-playfair);
+  }
+  
+  .gold-text {
+    color: var(--color-gold-primary);
+  }
+  
+  .gold-glow {
+    box-shadow: 0 0 30px var(--gold-glow), 0 0 60px rgba(201, 168, 76, 0.1);
+  }
+}
+
+@layer components {
+  .page {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  }
+  
+  .page.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .btn-gold {
+    background: linear-gradient(135deg, var(--color-gold-primary) 0%, #D4B85A 100%);
+    transition: all 0.2s ease;
+  }
+  
+  .btn-gold:hover:not(:disabled) {
+    box-shadow: 0 0 20px var(--gold-glow), 0 4px 15px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .btn-gold:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  .question-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border-subtle);
+    transition: all 0.2s ease;
+  }
+  
+  .question-card:hover {
+    background: var(--color-bg-card-hover);
+    border-color: rgba(201, 168, 76, 0.3);
+  }
+  
+  .question-card.answered-yes {
+    border-left: 3px solid var(--color-accent-yes);
+    background: rgba(74, 222, 128, 0.05);
+  }
+  
+  .question-card.answered-no {
+    border-left: 3px solid var(--color-accent-no);
+    opacity: 0.7;
+  }
+  
+  .choice-btn {
+    transition: all 0.15s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .choice-btn.yes-btn:hover {
+    border-color: var(--color-accent-yes);
+    background: rgba(74, 222, 128, 0.1);
+  }
+  
+  .choice-btn.no-btn:hover {
+    border-color: var(--color-accent-no);
+    background: rgba(248, 113, 113, 0.1);
+  }
+  
+  .choice-btn.selected {
+    color: #0D0D12;
+  }
+  
+  .choice-btn.yes-btn.selected {
+    background: var(--color-accent-yes);
+    border-color: var(--color-accent-yes);
+  }
+  
+  .choice-btn.no-btn.selected {
+    background: var(--color-accent-no);
+    border-color: var(--color-accent-no);
+  }
+  
+  .custom-input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--color-border-subtle);
+    transition: all 0.2s ease;
+  }
+  
+  .custom-input:focus {
+    border-color: var(--color-gold-primary);
+    outline: none;
+    box-shadow: 0 0 10px var(--gold-glow);
+  }
+  
+  .toast {
+    animation: toastIn 0.3s ease-out;
+  }
+  
+  .nav-link {
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  
+  .nav-link:hover {
+    color: var(--color-gold-primary);
+  }
+  
+  .nav-link.active {
+    color: var(--color-gold-primary);
+  }
+  
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-gold-primary);
+    border-radius: 1px;
+  }
+  
+  .bg-pattern {
+    background-image: 
+      radial-gradient(ellipse at 20% 30%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(201, 168, 76, 0.05) 0%, transparent 50%);
+  }
+  
+  .sticky-note {
+    background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+    color: #1a1a1a;
+    transform: rotate(-1deg);
+    transition: all 0.2s ease;
+  }
+  
+  .sticky-note:nth-child(even) {
+    transform: rotate(1deg);
+  }
+  
+  .sticky-note:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .modal-overlay {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@layer utilities {
+  .card-enter {
+    animation: cardEnter 0.4s ease-out forwards;
+  }
+  
+  .gold-pulse {
+    animation: goldPulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

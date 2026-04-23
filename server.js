@@ -1,14 +1,18 @@
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
-const { initDatabase, all, get, run } = require('./database');
+import express from 'express';
+import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { initDatabase, all, get, run } from './database.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'dist')));
 
 // ==================== 题目 API ====================
 
@@ -124,7 +128,7 @@ app.get('/api/config', (req, res) => {
 
 app.put('/api/config', (req, res) => {
   try {
-    const entries = req.body; // { key: value, ... }
+    const entries = req.body;
     for (const [key, value] of Object.entries(entries)) {
       const existing = get('SELECT key FROM game_config WHERE key = ?', [key]);
       if (existing) {
@@ -139,7 +143,6 @@ app.put('/api/config', (req, res) => {
 
 // ==================== 致富广场评论 ====================
 
-// 获取所有评论（按时间倒序）
 app.get('/api/comments', (req, res) => {
   try {
     const comments = all('SELECT * FROM comments ORDER BY created_at DESC');
@@ -147,7 +150,6 @@ app.get('/api/comments', (req, res) => {
   } catch (err) { res.status(500).json({ error: '服务器错误' }); }
 });
 
-// 发表评论
 app.post('/api/comments', (req, res) => {
   try {
     const { nickname, content } = req.body;
@@ -159,7 +161,6 @@ app.post('/api/comments', (req, res) => {
   } catch (err) { res.status(500).json({ error: '服务器错误' }); }
 });
 
-// 点赞
 app.post('/api/comments/:id/like', (req, res) => {
   try {
     run('UPDATE comments SET likes = likes + 1 WHERE id = ?', [req.params.id]);
@@ -168,7 +169,6 @@ app.post('/api/comments/:id/like', (req, res) => {
   } catch (err) { res.status(500).json({ error: '服务器错误' }); }
 });
 
-// 删除评论
 app.delete('/api/comments/:id', (req, res) => {
   try {
     run('DELETE FROM comments WHERE id = ?', [req.params.id]);

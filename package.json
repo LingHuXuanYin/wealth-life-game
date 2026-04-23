@@ -1,15 +1,26 @@
 {
   "name": "wealth-life-game",
   "version": "1.0.0",
-  "description": "富贵生活体验指南 - 交互答题测试小游戏",
-  "main": "server.js",
+  "description": "富贵生活体验指南 - Vue 3 重构版",
+  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server.js"
   },
   "dependencies": {
+    "vue": "^3.4.0",
+    "vue-router": "^4.2.0",
+    "pinia": "^2.1.0",
     "express": "^4.18.2",
     "sql.js": "^1.10.3",
     "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vite": "^5.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "tailwindcss": "^4.0.0"
   }
 }

@@ -1,6 +1,10 @@
-const initSqlJs = require('sql.js');
-const fs = require('fs');
-const path = require('path');
+import initSqlJs from 'sql.js';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const dataDir = path.join(__dirname, 'data');
 if (!fs.existsSync(dataDir)) {
@@ -11,7 +15,7 @@ const dbPath = path.join(dataDir, 'wealth.db');
 
 let db = null;
 
-async function initDatabase() {
+export async function initDatabase() {
   const SQL = await initSqlJs();
   
   if (fs.existsSync(dbPath)) {
@@ -31,9 +35,6 @@ async function initDatabase() {
       sort_order INTEGER DEFAULT 0
     )
   `);
-
-  // 如果已存在表但没有 score 字段，尝试添加
-  try { db.run('ALTER TABLE questions ADD COLUMN score INTEGER DEFAULT 20'); } catch(e) {}
 
   // 答题记录表
   db.run(`
@@ -123,9 +124,9 @@ function save() {
   }
 }
 
-function getDb() { return db; }
+export function getDb() { return db; }
 
-function all(sql, params = []) {
+export function all(sql, params = []) {
   const stmt = db.prepare(sql);
   stmt.bind(params);
   const results = [];
@@ -136,12 +137,12 @@ function all(sql, params = []) {
   return results;
 }
 
-function get(sql, params = []) {
+export function get(sql, params = []) {
   const rows = all(sql, params);
   return rows.length > 0 ? rows[0] : null;
 }
 
-function run(sql, params = []) {
+export function run(sql, params = []) {
   db.run(sql, params);
   const result = db.exec('SELECT last_insert_rowid() as id');
   const lastId = result[0].values[0][0];
@@ -149,4 +150,4 @@ function run(sql, params = []) {
   return { lastInsertRowid: lastId };
 }
 
-module.exports = { initDatabase, getDb, save, all, get, run };
+export { save };
