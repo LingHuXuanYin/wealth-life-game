@@ -152,10 +152,10 @@ app.get('/api/comments', (req, res) => {
 
 app.post('/api/comments', (req, res) => {
   try {
-    const { nickname, content } = req.body;
+    const { nickname, content, gradient_bg } = req.body;
     if (!content || !content.trim()) return res.status(400).json({ error: '内容不能为空' });
-    const result = run('INSERT INTO comments (nickname, content, likes) VALUES (?, ?, 0)',
-      [nickname || '匿名富豪', content.trim()]);
+    const result = run('INSERT INTO comments (nickname, content, likes, gradient_bg) VALUES (?, ?, 0, ?)',
+      [nickname || '匿名富豪', content.trim(), gradient_bg || Math.floor(Math.random() * 8) + 1]);
     const comment = get('SELECT * FROM comments WHERE id = ?', [result.lastInsertRowid]);
     res.json(comment);
   } catch (err) { res.status(500).json({ error: '服务器错误' }); }

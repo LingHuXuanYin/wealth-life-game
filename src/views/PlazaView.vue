@@ -34,7 +34,10 @@
       <!-- Comments Masonry -->
       <div class="masonry">
         <div v-for="comment in comments" :key="comment.id" class="masonry-item">
-          <div class="sticky-note rounded-xl p-4 shadow-lg">
+          <div 
+            class="sticky-note rounded-xl p-4 shadow-lg"
+            :class="'gradient-bg-' + comment.gradient_bg"
+          >
             <div class="flex justify-between items-start mb-2">
               <span class="font-semibold text-sm">{{ comment.nickname || '匿名富豪' }}</span>
               <button @click="deleteComment(comment.id)" class="text-red-500 hover:text-red-700 text-xs">删除</button>
@@ -83,12 +86,15 @@ async function postComment() {
     showToast('请输入内容', 'error')
     return
   }
+  // 随机 1-8 的渐变配色
+  const gradientBg = Math.floor(Math.random() * 8) + 1
   await fetch('/api/comments', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       nickname: nickname.value.trim() || '匿名富豪',
-      content: content.value.trim()
+      content: content.value.trim(),
+      gradient_bg: gradientBg
     })
   })
   content.value = ''
